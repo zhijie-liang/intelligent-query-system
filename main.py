@@ -61,6 +61,12 @@ user_behavior(id, user_id, behavior_type, target_id, ip, create_time)
 且类似
 (SELECT subject, COUNT(*) AS doc_count, AVG(downloads) AS avg_downloads FROM doc GROUP BY subject)
 这样的sql语句AS后用中文。
+
+SELECT 只保留回答问题所必需的列：
+1. 标识「是哪一条」的名称列，文献用 title，用户用 name，学科用 subject，检索用 keyword 或 channel；
+2. 问题明确要看的指标列，如下载量、被引次数、检索次数；
+3. 只用于 WHERE、ORDER BY、GROUP BY 的字段不要再放进 SELECT。问「2024 年下载量前 10 的文献」时，年份只出现在 WHERE，SELECT 写成 title AS 文献标题, downloads AS 下载量，不要带上 authors、subject、citations、id。
+不要 SELECT *。
 """
 
 def generate_sql(state: State) -> dict:

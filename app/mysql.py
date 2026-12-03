@@ -9,7 +9,7 @@ from pymysql.cursors import DictCursor
 
 SQL_FILE = Path(__file__).resolve().parent.parent / "智能问数系统-数据库初始化脚本.sql"
 
-host = os.environ.get("MYSQL_HOST", "127.0.0.1")
+host = os.environ.get("MYSQL_HOST", "47.99.120.222")
 port = int(os.environ.get("MYSQL_PORT", "3306"))
 user = os.environ.get("MYSQL_USER", "root")
 password = os.environ.get("MYSQL_PASSWORD", "123456")

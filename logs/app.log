@@ -1,0 +1,148 @@
+2026-12-03 18:36:19 | INFO    | app.main | 服务启动 db=mysql://lzj:***@127.0.0.1:3306/intelligent_query_system llm_configured=True model=deepseek-chat
+2026-12-03 18:36:25 | INFO    | app.db.engine | 数据库连接池已创建: mysql://lzj:***@127.0.0.1:3306/intelligent_query_system
+2026-12-03 18:36:27 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:36:30 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:36:31 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1231
+2026-12-03 18:36:31 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT subject AS 学科, COUNT(*) AS 文献数, ROUND(AVG(downloads), 2) AS 平均下载量 FROM doc GROUP BY subject ORDER BY 文献数 DESC LIMIT 100
+2026-12-03 18:36:33 | WARNING | app.services.text_to_sql | SQL 执行失败，尝试让模型修正: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:36:33 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:36:33 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1356
+2026-12-03 18:36:33 | INFO    | app.services.text_to_sql | 重试生成的 SQL: SELECT subject AS 学科, COUNT(*) AS 文献数, ROUND(AVG(downloads), 2) AS 平均下载量 FROM doc GROUP BY subject ORDER BY 文献数 DESC LIMIT 100
+2026-12-03 18:36:57 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:37:28 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:37:58 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:38:28 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:38:58 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:39:28 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:39:58 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:40:49 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:41:49 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:42:49 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (2003, "Can't connect to MySQL server on '127.0.0.1' ([WinError 10061] 由于目标计算机积极拒绝，无法连接。)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:43:43 | INFO    | app.db.engine | 数据库连接池已释放
+2026-12-03 18:43:43 | INFO    | app.main | 服务已关闭
+2026-12-03 18:45:38 | INFO    | app.main | 服务启动 db=mysql://lzj:***@47.99.120.222:3306/intelligent_query_system llm_configured=True model=deepseek-chat
+2026-12-03 18:45:41 | INFO    | app.db.engine | 数据库连接池已创建: mysql://lzj:***@47.99.120.222:3306/intelligent_query_system
+2026-12-03 18:45:41 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:45:43 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:45:44 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1233
+2026-12-03 18:45:44 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT DATE(search_time) AS 日期, COUNT(*) AS 检索次数 FROM search_log WHERE DATE(search_time) >= CURDATE() - INTERVAL 6 DAY GROUP BY DATE(search_time) ORDER BY 日期 ASC
+LIMIT 1000
+2026-12-03 18:45:44 | WARNING | app.services.text_to_sql | SQL 执行失败，尝试让模型修正: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:45:44 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:45:44 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1359
+2026-12-03 18:45:44 | INFO    | app.services.text_to_sql | 重试生成的 SQL: SELECT DATE(search_time) AS 日期, COUNT(*) AS 检索次数 FROM search_log WHERE DATE(search_time) >= CURDATE() - INTERVAL 6 DAY GROUP BY DATE(search_time) ORDER BY 日期 ASC
+LIMIT 100
+2026-12-03 18:45:47 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:46:47 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:47:47 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:48:47 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:49:47 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:50:43 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:50:44 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:50:44 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1231
+2026-12-03 18:50:44 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT subject AS 学科, COUNT(*) AS 文献数, ROUND(AVG(downloads), 2) AS 平均下载量 FROM doc GROUP BY subject ORDER BY 文献数 DESC LIMIT 100
+2026-12-03 18:50:44 | WARNING | app.services.text_to_sql | SQL 执行失败，尝试让模型修正: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:50:44 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:50:45 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1346
+2026-12-03 18:50:45 | INFO    | app.services.text_to_sql | 重试生成的 SQL: SELECT subject AS 学科, COUNT(*) AS 文献数, ROUND(AVG(downloads), 2) AS 平均下载量 FROM doc GROUP BY subject ORDER BY 文献数 DESC LIMIT 100
+2026-12-03 18:50:47 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:50:48 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1230
+2026-12-03 18:50:48 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT title AS 文献标题, authors AS 作者, subject AS 学科, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:50:48 | WARNING | app.services.text_to_sql | SQL 执行失败，尝试让模型修正: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:50:48 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:50:49 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1340
+2026-12-03 18:50:49 | INFO    | app.services.text_to_sql | 重试生成的 SQL: SELECT title AS 文献标题, authors AS 作者, subject AS 学科, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:50:55 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:51:26 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:51:56 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:52:15 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:52:16 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1230
+2026-12-03 18:52:16 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT title AS 文献标题, authors AS 作者, subject AS 学科, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:52:16 | WARNING | app.services.text_to_sql | SQL 执行失败，尝试让模型修正: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:52:16 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:52:16 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1340
+2026-12-03 18:52:16 | INFO    | app.services.text_to_sql | 重试生成的 SQL: SELECT title AS 文献标题, authors AS 作者, subject AS 学科, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:52:22 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:52:24 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:52:24 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1225
+2026-12-03 18:52:24 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT title AS 文献标题, authors AS 作者, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:52:24 | WARNING | app.services.text_to_sql | SQL 执行失败，尝试让模型修正: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:52:24 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:52:25 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1330
+2026-12-03 18:52:25 | INFO    | app.services.text_to_sql | 重试生成的 SQL: SELECT title AS 文献标题, authors AS 作者, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:52:53 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:53:23 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:53:53 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:54:23 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:54:53 | WARNING | app.db.engine | 数据库健康检查失败: (pymysql.err.OperationalError) (1045, "Access denied for user 'lzj'@'39.181.15.158' (using password: NO)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-03 18:55:21 | INFO    | app.main | 服务启动 db=mysql://lzj:***@47.99.120.222:3306/intelligent_query_system llm_configured=True model=deepseek-chat
+2026-12-03 18:55:23 | INFO    | app.db.engine | 数据库连接池已创建: mysql://lzj:***@47.99.120.222:3306/intelligent_query_system
+2026-12-03 18:55:28 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:29 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1225
+2026-12-03 18:55:29 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT title AS 文献标题, authors AS 作者, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:55:31 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:31 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1233
+2026-12-03 18:55:31 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT DATE(search_time) AS 日期, COUNT(*) AS 检索次数 FROM search_log WHERE DATE(search_time) >= CURDATE() - INTERVAL 6 DAY GROUP BY DATE(search_time) ORDER BY 日期 ASC
+LIMIT 1000
+2026-12-03 18:55:32 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:33 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1231
+2026-12-03 18:55:33 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT subject AS 学科, COUNT(*) AS 文献数, ROUND(AVG(downloads), 2) AS 平均下载量 FROM doc GROUP BY subject ORDER BY 文献数 DESC LIMIT 100
+2026-12-03 18:55:43 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:43 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:43 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1222
+2026-12-03 18:55:43 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT title AS 文献标题, authors AS 作者, downloads AS 下载量 FROM doc WHERE publish_year = 2024 ORDER BY downloads DESC LIMIT 10
+2026-12-03 18:55:43 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1237
+2026-12-03 18:55:43 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT channel AS 检索渠道, COUNT(*) AS 检索次数, ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS 占比百分比 FROM search_log GROUP BY channel ORDER BY 检索次数 DESC
+LIMIT 1000
+2026-12-03 18:55:46 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:46 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1261
+2026-12-03 18:55:46 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT u.name AS 用户名, COUNT(*) AS 检索次数
+FROM search_log s
+JOIN app_user u ON s.user_id = u.id
+WHERE DATE_FORMAT(s.search_time, '%Y-%m') = DATE_FORMAT(NOW(), '%Y-%m')
+GROUP BY u.id, u.name
+ORDER BY 检索次数 DESC
+LIMIT 100
+2026-12-03 18:55:48 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:48 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1211
+2026-12-03 18:55:48 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT behavior_type AS 行为类型, COUNT(*) AS 行为次数 FROM user_behavior GROUP BY behavior_type ORDER BY 行为次数 DESC
+LIMIT 1000
+2026-12-03 18:55:50 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:55:50 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1216
+2026-12-03 18:55:50 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT title AS 文献标题, authors AS 作者, citations AS 被引次数 FROM doc ORDER BY citations DESC LIMIT 10
+2026-12-03 18:56:06 | INFO    | httpx2 | HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-12-03 18:56:06 | INFO    | app.llm.client | 大模型调用完成 model=deepseek-chat tokens=1226
+2026-12-03 18:56:06 | INFO    | app.services.text_to_sql | 生成 SQL: SELECT subject AS 学科, ROUND(AVG(downloads), 2) AS 平均下载量 FROM doc GROUP BY subject ORDER BY 平均下载量 DESC LIMIT 5

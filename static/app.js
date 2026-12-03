@@ -151,6 +151,27 @@ function findProportionCol(columns) {
   );
 }
 
+function isIdColumn(name) {
+  const text = String(name).trim();
+  return /(^id$|_id$|id$)/i.test(text) || /编号|主键/.test(text);
+}
+
+function isYearColumn(name) {
+  return /年份|年度|publish_year|\byear\b/i.test(String(name));
+}
+
+function pickLabelIndex(columns, rows) {
+  const textIndexes = columns
+    .map((_, i) => i)
+    .filter((i) => !isNumericColumn(rows, i) && !isIdColumn(columns[i]));
+  const preferred = textIndexes.find((i) =>
+    /标题|名称|学科|用户|姓名|关键词|渠道|类型|机构|日期|时间/.test(String(columns[i]))
+  );
+  if (preferred !== undefined) return preferred;
+  if (textIndexes.length) return textIndexes[0];
+  return 0;
+}
+
 function renderChart(result) {
   const emptyHint = $("chart-empty");
 
@@ -165,9 +186,20 @@ function renderChart(result) {
     return;
   }
 
-  const numericIndexes = columns
+  const labelIndex = pickLabelIndex(columns, rows);
+  let numericIndexes = columns
     .map((_, i) => i)
-    .filter((i) => i > 0 && isNumericColumn(rows, i));
+    .filter((i) =>
+      i !== labelIndex &&
+      isNumericColumn(rows, i) &&
+      !isIdColumn(columns[i]) &&
+      !isYearColumn(columns[i])
+    );
+  if (!numericIndexes.length) {
+    numericIndexes = columns
+      .map((_, i) => i)
+      .filter((i) => i !== labelIndex && isNumericColumn(rows, i) && !isIdColumn(columns[i]));
+  }
 
   if (!numericIndexes.length) {
     show(emptyHint);
@@ -175,7 +207,7 @@ function renderChart(result) {
   }
   hide(emptyHint);
 
-  const labels = rows.map((r) => String(r[0] ?? ""));
+  const labels = rows.map((r) => String(r[labelIndex] ?? ""));
   const palette = ["#2f6df6", "#16a34a", "#d97706", "#9333ea", "#dc2626", "#0891b2"];
   const propIdx = findProportionCol(columns);
 
@@ -253,7 +285,17 @@ function renderChart(result) {
   }));
 
   const scales = {
-    x: { grid: { display: false }, ticks: { maxRotation: 45, autoRotate: true, autoSkip: true } },
+    x: {
+      grid: { display: false },
+      ticks: {
+        maxRotation: 40,
+        autoSkip: false,
+        callback(value) {
+          const label = this.getLabelForValue(value);
+          return label.length > 10 ? `${label.slice(0, 10)}…` : label;
+        },
+      },
+    },
     y: {
       beginAtZero: true,
       grid: { color: "#eef0f6" },
