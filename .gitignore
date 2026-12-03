@@ -1,0 +1,14 @@
+# Docker MySQL 数据目录（含 mysql.sock，Git 无法索引套接字）
+.data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本地环境变量
+.env
+
+# IDE
+.idea/

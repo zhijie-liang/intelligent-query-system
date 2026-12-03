@@ -1,0 +1,49 @@
+# 智能问数系统 - 数据库服务
+#
+# 说明：
+#   1. 必须显式指定 project name（name: intelligent-query-system）。
+#      目录名带连字符时，docker compose 由目录名推导项目名可能失败，
+#      报 "project name must not be empty"。
+#   2. 数据卷挂载到项目内 .data/mysql：
+#      避免 Windows 下 Docker Desktop 只暴露 Linux VM 内的挂载点
+#      （\\wsl.localhost\...），数据难找、备份麻烦。
+#      该目录已在 .gitignore 中排除，不进入版本库。
+#   3. 【重要】初始化脚本不挂到 /docker-entrypoint-initdb.d。
+#      镜像的 entrypoint 执行 .sql 时，客户端字符集是 latin1，
+#      中文会在【写入阶段】就被转坏（"生物医学" -> "ç”Ÿç‰©åŒ»å­¦"），
+#      这是入库即损坏，读取端无法修复。
+#      因此改由 scripts/init_db.py 用 --default-character-set=utf8mb4 显式导入。
+#   4. 种子数据基于导入时的 NOW() 相对生成。演示前必须重建数据：
+#      docker compose down -v  &&  docker compose up -d  &&  python scripts/init_db.py
+
+name: intelligent-query-system
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: nlsql-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: intelligent_query_system
+      # 只读账号：应用层用它连接，从数据库层面保证"只能查、不能改"
+      MYSQL_USER: lzj
+      MYSQL_PASSWORD: "123456"
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # 注意：不要加 --skip-character-set-client-handshake。
+      # MySQL 8.4 已移除该参数，加上会导致 mysqld 启动即报
+      # "unknown option" 并 Abort，容器反复重启。
+      - --default-time-zone=+08:00
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./.data/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p123456"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
