@@ -47,7 +47,7 @@ def _bool(key: str, default: bool) -> bool:
 class DBSettings:
     """数据库连接配置。"""
 
-    host: str = field(default_factory=lambda: _str("DB_HOST", "127.0.0.1"))
+    host: str = field(default_factory=lambda: _str("DB_HOST", "47.99.120.222"))
     port: int = field(default_factory=lambda: _int("DB_PORT", 3306))
     name: str = field(default_factory=lambda: _str("DB_NAME", "intelligent_query_system"))
     user: str = field(default_factory=lambda: _str("DB_USER", "lzj"))
