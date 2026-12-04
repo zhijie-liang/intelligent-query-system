@@ -6,6 +6,7 @@ llm = ChatOpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
     model="qwen4-max",
     temperature=0,
+    seed=42,
 )
 
 if __name__ == "__main__":

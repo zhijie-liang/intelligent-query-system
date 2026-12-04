@@ -6,18 +6,22 @@ from pathlib import Path
 
 import pymysql
 from pymysql.cursors import DictCursor
+from dotenv import load_dotenv
 
 SQL_FILE = Path(__file__).resolve().parent.parent / "智能问数系统-数据库初始化脚本.sql"
+load_dotenv(SQL_FILE.parent / ".env")
 
 host = os.environ.get("MYSQL_HOST", "47.99.120.222")
 port = int(os.environ.get("MYSQL_PORT", "3306"))
-user = os.environ.get("MYSQL_USER", "root")
-password = os.environ.get("MYSQL_PASSWORD", "123456")
+user = os.environ.get("MYSQL_USER", "intelligent_query_ro")
+password = os.environ.get("MYSQL_PASSWORD", "")
 database = os.environ.get("MYSQL_DATABASE", "intelligent_query_system")
 
 
 def get_connection():
     """返回业务库连接（DictCursor + utf8mb4）。"""
+    if not password:
+        raise RuntimeError("缺少 MYSQL_PASSWORD，请配置只读数据库账号")
     return pymysql.connect(
         host=host,
         port=port,
@@ -88,11 +92,18 @@ def split_sql(script: str) -> list[str]:
 
 def run_init() -> None:
     """建库并执行官方初始化脚本。"""
+    admin_user = os.environ.get("MYSQL_ADMIN_USER")
+    admin_password = os.environ.get("MYSQL_ADMIN_PASSWORD")
+    if not admin_user or not admin_password:
+        raise RuntimeError(
+            "初始化数据库需要单独设置 MYSQL_ADMIN_USER 和 MYSQL_ADMIN_PASSWORD"
+        )
+
     db = pymysql.connect(
-        host=host,
-        port=port,
-        user=user,
-        password=password,
+        host=os.environ.get("MYSQL_ADMIN_HOST", host),
+        port=int(os.environ.get("MYSQL_ADMIN_PORT", str(port))),
+        user=admin_user,
+        password=admin_password,
         charset="utf8mb4",
         connect_timeout=5,
     )

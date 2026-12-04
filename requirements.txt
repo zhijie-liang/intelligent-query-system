@@ -1,0 +1,8 @@
+fastapi==0.156.5
+uvicorn==0.54.0
+pydantic==2.14.1
+langgraph==1.2.16
+langchain-openai==1.7.2
+PyMySQL==1.2.3
+python-dotenv==1.2.4
+sqlglot==30.37.0
