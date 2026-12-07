@@ -19,6 +19,7 @@ const EXAMPLES = [
 const ERROR_TITLES = {
   no_llm: "大模型暂不可用",
   unanswerable: "这个问题无法用现有数据回答",
+  ambiguous: "问题不够明确",
   sql_invalid: "生成的 SQL 未通过校验",
   db_error: "查询执行失败",
   empty_question: "请输入问题",
@@ -365,9 +366,8 @@ function renderResult(result) {
   $("sql").textContent = result.sql || "（无）";
   renderTable(result);
 
-  const defaultView = result.row_count === 0 ? "table" : "chart";
+  const defaultView = (result.row_count === 0 || result.chart_type === "table") ? "table" : "chart";
   switchView(defaultView);
-  if (defaultView === "chart") renderChart(result);
 }
 
 function renderError(result) {

@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.graph import graph
+from app.nodes import QuestionClarificationRequired
 from app.schemas import AskRequest
 from app.sql_guard import SQLValidationError
 
@@ -76,6 +77,9 @@ def ask(body: AskRequest):
         result = graph.invoke({"question": question})
         elapsed = int((time.perf_counter() - started) * 1000)
         return _to_frontend_payload(question, result, elapsed)
+    except QuestionClarificationRequired:
+        elapsed = int((time.perf_counter() - started) * 1000)
+        return _error_payload(question, elapsed, "ambiguous", "无法判断您的查询意图，请补充具体查询内容后再试。")
     except SQLValidationError:
         elapsed = int((time.perf_counter() - started) * 1000)
         return _error_payload(question, elapsed, "sql_invalid", "生成的查询未通过安全检查，请换一种问法。")
@@ -108,13 +112,3 @@ def health():
     }
 
 
-@app.get("/search")
-def search(q: str = "按学科统计文献数量和平均下载量"):
-    """保留简易调试接口。"""
-    result = graph.invoke({"question": q})
-    return {
-        "question": result.get("question"),
-        "standalone_question": result.get("standalone_question"),
-        "sql": result.get("sql"),
-        "rows": result.get("rows"),
-    }

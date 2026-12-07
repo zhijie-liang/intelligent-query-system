@@ -12,9 +12,9 @@
 #      镜像的 entrypoint 执行 .sql 时，客户端字符集是 latin1，
 #      中文会在【写入阶段】就被转坏（"生物医学" -> "ç”Ÿç‰©åŒ»å­¦"），
 #      这是入库即损坏，读取端无法修复。
-#      因此改由 scripts/init_db.py 用 --default-character-set=utf8mb4 显式导入。
+#      因此改由 python app/mysql.py 使用 utf8mb4 显式导入。
 #   4. 种子数据基于导入时的 NOW() 相对生成。演示前必须重建数据：
-#      docker compose down -v  &&  docker compose up -d  &&  python scripts/init_db.py
+#      docker compose down -v  &&  docker compose up -d  &&  python app/mysql.py
 
 name: intelligent-query-system
 

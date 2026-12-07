@@ -1,9 +1,24 @@
+import re
 from datetime import date, datetime
 from decimal import Decimal
 
-from app.prompts import REWRITE_SYSTEM, SQL_SYSTEM
+from app.prompts import INTENT_UNCLEAR_MARKER, REWRITE_SYSTEM, SQL_SYSTEM
 from app.schemas import State
 from app.sql_guard import SQLValidationError, validate_sql
+
+
+# 清洗md围栏
+def _clean_sql_text(text: str) -> str:
+    """去掉模型可能附带的 ```sql ... ``` 代码块围栏。"""
+    cleaned = text.strip()
+    match = re.match(r"^```(?:sql)?\s*(.*?)\s*```$", cleaned, flags=re.IGNORECASE | re.DOTALL)
+    if match:
+        return match.group(1).strip()
+    return cleaned
+
+
+class QuestionClarificationRequired(ValueError):
+    """Raised when the input does not express a clear query intent."""
 
 
 def rewrite_question(state: State) -> dict:
@@ -14,7 +29,11 @@ def rewrite_question(state: State) -> dict:
         {"role": "system", "content": REWRITE_SYSTEM},
         {"role": "user", "content": state["question"]},
     ])
-    return {"standalone_question": resp.content}
+    rewritten = resp.content.strip()
+    first_line = rewritten.splitlines()[0].strip() if rewritten else ""
+    if first_line == INTENT_UNCLEAR_MARKER:
+        raise QuestionClarificationRequired("无法判断用户意图")
+    return {"standalone_question": rewritten}
 
 
 def generate_sql(state: State) -> dict:
@@ -25,7 +44,7 @@ def generate_sql(state: State) -> dict:
         {"role": "system", "content": SQL_SYSTEM},
         {"role": "user", "content": state["standalone_question"]},
     ])
-    return {"sql": resp.content}
+    return {"sql": _clean_sql_text(resp.content)}
 
 
 def validate_generated_sql(state: State) -> dict:
